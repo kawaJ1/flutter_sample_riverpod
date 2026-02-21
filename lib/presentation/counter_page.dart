@@ -12,9 +12,9 @@ class CounterPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // 【NotifierProviderの使用】
-    // counterProviderからカウンターの現在値を取得
+    // counterNotifierProvider からカウンターの現在値を取得
     // ref.watch() を使うことで、値が変更されたら自動的に再描画される
-    final counterValue = ref.watch(counterProvider);
+    final counterValue = ref.watch(counterNotifierProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -77,7 +77,7 @@ class CounterPage extends ConsumerWidget {
                     heroTag: 'decrement',
                     onPressed: () {
                       // ref.read() で Notifier のメソッドを呼び出す
-                      ref.read(counterProvider.notifier).decrement();
+                      ref.read(counterNotifierProvider.notifier).decrement();
                     },
                     backgroundColor: Colors.orange,
                     child: const Icon(Icons.remove),
@@ -88,7 +88,7 @@ class CounterPage extends ConsumerWidget {
                   FloatingActionButton.extended(
                     heroTag: 'reset',
                     onPressed: () {
-                      ref.read(counterProvider.notifier).reset();
+                      ref.read(counterNotifierProvider.notifier).reset();
                     },
                     backgroundColor: Colors.orange,
                     label: const Text('リセット'),
@@ -100,7 +100,7 @@ class CounterPage extends ConsumerWidget {
                   FloatingActionButton(
                     heroTag: 'increment',
                     onPressed: () {
-                      ref.read(counterProvider.notifier).increment();
+                      ref.read(counterNotifierProvider.notifier).increment();
                     },
                     backgroundColor: Colors.orange,
                     child: const Icon(Icons.add),

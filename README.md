@@ -142,5 +142,8 @@ sequenceDiagram
 # 1. 依存関係のインストール
 flutter pub get
 
-# 2. アプリの実行
+# 2. コードを生成
+dart run build_runner build --delete-conflicting-outputs
+
+# 3. アプリの実行
 flutter run
